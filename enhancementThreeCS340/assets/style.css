@@ -1,0 +1,398 @@
+/*
+ * Grazioso Salvare Animal Rescue
+ * CS 499 - Enhancement Three: Databases
+ *
+ * Provides consistent dashboard styling, responsive layouts,
+ * interactive controls, and visual selection feedback.
+ */
+
+
+/* ---------------------------------------------------------
+   Global Styling
+   --------------------------------------------------------- */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f1f5f9;
+    color: #334155;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h2 {
+    font-size: 20px;
+    color: #183b4e;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+
+/* ---------------------------------------------------------
+   Dashboard Header and Footer
+   --------------------------------------------------------- */
+
+.dashboard-header {
+    background-color: #183b4e;
+    color: white;
+    padding: 30px 40px;
+    border-bottom: 4px solid #286d88;
+}
+
+.dashboard-header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.dashboard-header p {
+    color: #d3e6ef;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.header-subtitle {
+    color: #a9c5d4;
+    font-size: 13px;
+}
+
+.dashboard-footer {
+    padding: 24px;
+    text-align: center;
+    background-color: #183b4e;
+    color: #d3e6ef;
+    font-size: 13px;
+}
+
+
+/* ---------------------------------------------------------
+   Dashboard Layout
+   --------------------------------------------------------- */
+
+.dashboard-content {
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+/* Reusable containers for dashboard components. */
+.panel {
+    background-color: white;
+    border: 1px solid #dce3e8;
+    border-radius: 8px;
+    padding: 22px;
+    margin-bottom: 20px;
+    min-width: 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Position the map beside the records table while giving
+   the table additional space for its displayed columns. */
+.records-map-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+
+/* ---------------------------------------------------------
+   Rescue Classification Controls
+   --------------------------------------------------------- */
+
+.rescue-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.rescue-options label {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 16px;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.15s;
+}
+
+.rescue-options label:hover {
+    background-color: #e2e8f0;
+}
+
+/* Highlight the currently selected rescue classification. */
+.rescue-options label:has(input:checked) {
+    background-color: #286d88;
+    border-color: #286d88;
+    color: white;
+}
+
+.rescue-options input {
+    margin-right: 8px;
+    accent-color: #183b4e;
+}
+
+.active-filter {
+    color: #286d88;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 16px;
+}
+
+.status-message {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+
+/* ---------------------------------------------------------
+   Summary Statistics
+   --------------------------------------------------------- */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.summary-card {
+    background-color: white;
+    border: 1px solid #dce3e8;
+    border-left: 4px solid #286d88;
+    border-radius: 7px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.summary-label {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.summary-value {
+    color: #183b4e;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+
+/* ---------------------------------------------------------
+   Animal Search Controls
+   --------------------------------------------------------- */
+
+.search-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    background-color: #f8fafc;
+    color: #334155;
+    font-size: 14px;
+}
+
+.search-input:focus {
+    outline: 2px solid #286d88;
+    border-color: #286d88;
+}
+
+.search-button,
+.primary-button {
+    background-color: #286d88;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.search-button:hover,
+.primary-button:hover {
+    background-color: #183b4e;
+}
+
+.secondary-button {
+    background-color: #e2e8f0;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 12px 18px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.secondary-button:hover {
+    background-color: #cbd5e1;
+}
+
+button:focus-visible {
+    outline: 3px solid #94a3b8;
+    outline-offset: 3px;
+}
+
+
+/* ---------------------------------------------------------
+   Animal Records and Selection
+   --------------------------------------------------------- */
+
+/* Provide visual feedback when hovering over animal records. */
+.records-panel .dash-spreadsheet-container tbody tr:hover td {
+    background-color: #e8f2f7;
+    cursor: pointer;
+}
+
+/* Display selected animal information above the map. */
+.animal-details {
+    min-height: 50px;
+    margin-bottom: 15px;
+}
+
+.selected-animal-card {
+    background-color: #f1f7fa;
+    border: 1px solid #d0e8f4;
+    border-left: 4px solid #286d88;
+    border-radius: 6px;
+    padding: 16px;
+}
+
+.selected-animal-card h3 {
+    color: #286d88;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.selected-animal-card p {
+    color: #334155;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+
+/* ---------------------------------------------------------
+   Geographic Map
+   --------------------------------------------------------- */
+
+.leaflet-container {
+    border: 1px solid #dce3e8;
+    border-radius: 6px;
+}
+
+.map-description {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+
+/* ---------------------------------------------------------
+   Performance Analysis
+   --------------------------------------------------------- */
+
+.primary-button {
+    margin-bottom: 20px;
+}
+
+.muted-text {
+    font-size: 12px;
+    color: #64748b;
+}
+
+
+/* ---------------------------------------------------------
+   Responsive Layout
+   --------------------------------------------------------- */
+
+/* Stack the records table and map on narrower displays. */
+@media screen and (max-width: 1200px) {
+
+    .records-map-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+/* Stack analytical charts when screen space is limited. */
+@media screen and (max-width: 1000px) {
+
+    .chart-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Improve readability and control spacing on mobile displays. */
+@media screen and (max-width: 600px) {
+
+    .dashboard-header {
+        padding: 22px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 26px;
+    }
+
+    .dashboard-content {
+        padding: 12px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .summary-grid {
+        gap: 10px;
+    }
+
+    .summary-card {
+        padding: 14px;
+    }
+
+    .summary-value {
+        font-size: 24px;
+    }
+
+    .rescue-options {
+        flex-direction: column;
+    }
+
+    .search-input {
+        flex-basis: 100%;
+    }
+}

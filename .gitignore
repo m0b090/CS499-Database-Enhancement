@@ -1,0 +1,18 @@
+# Virtual environments
+.venv/
+
+# Sensitive environment configuration
+.env
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Testing cache
+.pytest_cache/
+
+# Editor configuration
+.vscode/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/

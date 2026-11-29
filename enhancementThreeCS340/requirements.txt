@@ -1,0 +1,16 @@
+# MongoDB connectivity and database operations
+pymongo
+
+# Interactive dashboard and data visualization
+dash
+plotly
+dash-leaflet
+
+# Data handling and presentation
+pandas
+
+# Environment variable configuration
+python-dotenv
+
+# Automated testing
+pytest

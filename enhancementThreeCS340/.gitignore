@@ -1,0 +1,15 @@
+# Exclude the local Python virtual environment
+.venv/
+
+# Protect private database connection settings and credentials
+.env
+
+# Exclude automatically generated Python files
+__pycache__/
+*.pyc
+
+# Exclude generated testing files
+.pytest_cache/
+
+# Exclude local IDE settings
+.vscode/
